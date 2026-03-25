@@ -9,19 +9,21 @@ OptDSL is a Python-based domain-specific language for formulating optimisation p
 
 ## Installation
 
-Create a virtual environment and install the Python dependencies:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate    # Linux/macOS
-# .venv\Scripts\activate     # Windows
-pip install -r requirements.txt
-```
-
 Install MiniZinc separately from the official MiniZinc distribution and confirm it is available:
 
 ```bash
 minizinc --version
+```
+
+Clone the repository, create a virtual environment and install the Python dependencies:
+
+```bash
+git clone https://github.com/teresodra/OptDSL.git
+cd OptDSL
+python -m venv .venv
+source .venv/bin/activate    # Linux/macOS
+# .venv\Scripts\activate     # Windows
+pip install -r requirements.txt
 ```
 
 ## Running the main example
