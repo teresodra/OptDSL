@@ -42,14 +42,14 @@ def packing_stage(
             use_cost = use_cost + 3
     return use_cost
 
-cut_positions: DSList(N_BOARDS, DSInt(0, MAX_BOARD_LENGTH))
+CutPositions: DSList(N_BOARDS, DSInt(0, MAX_BOARD_LENGTH))
 cut_pieces: DSList(N_BOARDS * 2, DSInt(0, MAX_BOARD_LENGTH))
 cutting_cost : DSInt(0, N_BOARDS)
-cut_pieces, cutting_cost = cutting_stage(cut_positions)
+cut_pieces, cutting_cost = cutting_stage(CutPositions)
 
-assignments: DSList(N_BOARDS * 2, DSInt(1, MAX_N_LAYERS)) 
+Assignments: DSList(N_BOARDS * 2, DSInt(1, MAX_N_LAYERS)) 
 use_cost: DSInt(0, N_BOARDS * 6) = 0
-use_cost = packing_stage(assignments, cut_pieces)
+use_cost = packing_stage(Assignments, cut_pieces)
 total_cost: DSInt(0, N_BOARDS * 7) = cutting_cost + use_cost
 
 minimize(total_cost)

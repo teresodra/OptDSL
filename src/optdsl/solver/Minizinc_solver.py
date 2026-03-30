@@ -32,7 +32,12 @@ class MiniZincRunner:
                 time_so_far = res.statistics.get("time").total_seconds()  # timedelta
                 history["times"].append(time_so_far)
                 history["objectives"].append(res.objective)
-                best_solution = {name: getattr(res.solution, name) for name in dir(res.solution) if not name.startswith("__")}
+                # if res.solution is of array type
+                if hasattr(res.solution, "__iter__") and not isinstance(res.solution, str):
+                    best_solution = {name: getattr(res.solution, name) for name in dir(res.solution) if not name.startswith("__")}
+        # if best_solution is not defined, set it to None
+        if "best_solution" not in locals():
+            best_solution = None
         result = {
             "best_solution": best_solution,
             "statistics": final_result.statistics,

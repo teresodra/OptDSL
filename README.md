@@ -2,6 +2,8 @@
 
 OptDSL is a Python-based domain-specific language for formulating optimisation problems that can be translated into MiniZinc models.
 
+More information on this language and its translation can be found in [this link](https://epub.jku.at/doi/10.35011/risc.26-03). The grammar of the language can be found in [this link](https://epub.jku.at/doi/10.35011/risc.25-12).
+
 ## Requirements
 
 - Python 3.10+
